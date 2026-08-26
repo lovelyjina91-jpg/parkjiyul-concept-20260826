@@ -52,6 +52,9 @@
   .exp.wrong { border-left-color: #c0392b; }
   .exp b { color: #2e7d6e; }
   .exp.wrong b { color: #c0392b; }
+  .notice { background: #fff8ec; border: 1.5px solid #e08b2a; border-radius: 10px; padding: 13px 14px; margin: 16px 0 10px; font-size: 0.95rem; line-height: 1.7; }
+  .notice b { color: #c47a15; }
+  #result-text { width: 100%; padding: 11px 12px; font-size: 0.92rem; line-height: 1.6; border: 1.5px solid #cdd; border-radius: 10px; background: #fbfdfc; color: #2d3436; font-family: inherit; resize: none; }
   .hidden { display: none; }
 </style>
 </head>
@@ -93,8 +96,12 @@
   <div class="card hidden" id="result-card">
     <h1>수고했어요! 🎉</h1>
     <div class="score-big" id="score-line"></div>
+    <div class="notice">📋 <b>마지막 한 단계!</b><br>
+      아래 <b>[결과 복사하기]</b>를 누른 뒤, <b>지나티처에게 카톡으로 붙여넣기</b> 해서 보내주세요.<br>
+      복사가 안 되면 아래 칸을 <b>길게 눌러</b> 직접 복사해도 돼요.</div>
+    <textarea id="result-text" readonly rows="5"></textarea>
+    <button class="btn" id="kakao-btn">결과 복사하기</button>
     <div id="submit-status"></div>
-    <button class="btn ghost" id="kakao-btn">지나티처에게 보낼 결과 복사 (백업용)</button>
     <div style="margin-top:22px">
       <p class="sub" style="margin-bottom:10px">📝 전체 해설 다시 보기</p>
       <div id="explanations"></div>
@@ -123,15 +130,12 @@ async function engfitSubmit(r) {
   }
 }
 
+/* 시트 기록은 조용히 백업으로만 남기고, 화면에는 '자동 전송/자동 제출' 안내를 띄우지 않는다.
+   학생에게 안내하는 제출 방법은 [결과 복사하기] → 카톡 붙여넣기 하나뿐이다. */
 var _engfitSent = false;
-async function engfitSubmitWithStatus(r) {
+function engfitSubmitQuiet(r) {
   if (_engfitSent) return; _engfitSent = true;
-  var el = document.getElementById("submit-status");
-  el.textContent = "결과 전송 중...";
-  el.style.color = "#888";
-  var ok = await engfitSubmit(r);
-  if (ok) { el.textContent = "✓ 결과가 지나티처에게 자동 전송되었어요"; el.style.color = "#2e7d6e"; }
-  else { el.textContent = "전송이 안 됐어요 — 아래 버튼으로 복사해서 카톡으로 보내주세요!"; el.style.color = "#c0392b"; }
+  try { engfitSubmit(r); } catch (e) {}
 }
 
 /* ══════ 개념 + 확인문제 데이터 ══════ */
@@ -490,7 +494,9 @@ function showResult() {
     expBox.appendChild(d);
   });
 
-  engfitSubmitWithStatus({
+  document.getElementById("result-text").value = resultMessage();
+
+  engfitSubmitQuiet({
     quizId: "concept-jiyul-0826",
     quizTitle: "박지율 개념학습 — 중1 L5 커뮤니케이션 (8/26)",
     student: studentName,
@@ -502,15 +508,36 @@ function showResult() {
   });
 }
 
+var QUIZ_LABEL = "[영핏 개념학습 결과] 중1 L5 커뮤니케이션";
+
+function resultMessage() {
+  return QUIZ_LABEL +
+    "\n학생: " + studentName +
+    "\n점수: " + correctCount + "/" + TOTAL +
+    "\n틀린 문항: " + (wrongNumbers.length ? wrongNumbers.join(", ") : "없음") +
+    "\n걸린 시간: " + Math.round((Date.now() - startTime) / 60000) + "분";
+}
+
 document.getElementById("kakao-btn").addEventListener("click", function () {
-  var msg = "[영핏 개념학습 결과] 중1 L5 커뮤니케이션\n학생: " + studentName +
-            "\n점수: " + correctCount + "/" + TOTAL +
-            "\n틀린 문항: " + (wrongNumbers.length ? wrongNumbers.join(", ") : "없음");
-  navigator.clipboard.writeText(msg).then(function () {
-    document.getElementById("kakao-btn").textContent = "복사 완료! 카톡에 붙여넣기 하세요 ✓";
-  }).catch(function () {
-    prompt("아래 내용을 길게 눌러 복사하세요", msg);
-  });
+  var msg = resultMessage();
+  var btn = document.getElementById("kakao-btn");
+  var st = document.getElementById("submit-status");
+  function done() {
+    btn.textContent = "복사 완료 ✓ 카톡에 붙여넣기 하세요";
+    st.textContent = "지나티처에게 꼭 보내야 제출 완료예요!";
+    st.style.color = "#2e7d6e";
+  }
+  function manual() {
+    var ta = document.getElementById("result-text");
+    ta.focus(); ta.select();
+    st.textContent = "위 칸을 길게 눌러 [복사]를 선택해 주세요";
+    st.style.color = "#c0392b";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(done).catch(manual);
+  } else {
+    manual();
+  }
 });
 </script>
 </body>
