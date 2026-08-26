@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>영핏 개념학습 — 중1 L5 커뮤니케이션</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2d3436; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px 60px; }
+  .wrap { width: 100%; max-width: 540px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.22rem; color: #2e7d6e; margin-bottom: 6px; line-height: 1.4; }
+  h2 { font-size: 1.1rem; color: #2e7d6e; margin-bottom: 12px; line-height: 1.4; }
+  .sub { font-size: 0.86rem; color: #778; margin-bottom: 16px; line-height: 1.6; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #cdd; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.03rem; font-weight: bold; color: #fff; background: #2e7d6e; border: none; border-radius: 10px; cursor: pointer; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .btn.ghost { background: #fff; color: #2e7d6e; border: 1.5px solid #2e7d6e; }
+  .badge { display: inline-block; font-size: 0.75rem; font-weight: bold; color: #fff; background: #2e7d6e; border-radius: 20px; padding: 4px 11px; margin-bottom: 10px; }
+  .badge.q { background: #e08b2a; }
+  .progress { font-size: 0.82rem; color: #789; margin-bottom: 10px; }
+  .bar { height: 6px; background: #e3ebe9; border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+  .bar > i { display: block; height: 100%; background: #2e7d6e; width: 0; transition: width .25s; }
+  .concept { font-size: 0.97rem; line-height: 1.75; }
+  .concept p { margin-bottom: 10px; }
+  .concept ul { margin: 0 0 10px 18px; }
+  .concept li { margin-bottom: 7px; }
+  .en { font-weight: bold; color: #1f6b5d; }
+  .ko { color: #667; }
+  .warn { background: #fff4f2; border-left: 4px solid #c0392b; border-radius: 8px; padding: 11px 13px; margin: 12px 0; font-size: 0.92rem; line-height: 1.6; }
+  .warn b { color: #c0392b; }
+  .key { background: #eef7f4; border: 1.5px dashed #2e7d6e; border-radius: 10px; padding: 12px 13px; margin-top: 14px; font-size: 0.94rem; line-height: 1.6; }
+  .key b { color: #2e7d6e; }
+  .qtext { font-size: 1.03rem; line-height: 1.65; margin-bottom: 16px; font-weight: bold; }
+  .dlg { background: #f6f9f8; border-radius: 10px; padding: 12px 13px; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.75; font-weight: normal; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; line-height: 1.5; background: #f6f9f8; border: 1.5px solid #dde5e3; border-radius: 10px; cursor: pointer; }
+  .choice:active { background: #e2efec; }
+  .choice.right { background: #e6f4f0; border-color: #2e7d6e; }
+  .choice.wrong { background: #fdecea; border-color: #c0392b; }
+  .choice:disabled { cursor: default; }
+  .num { color: #2e7d6e; font-weight: bold; margin-right: 6px; }
+  .fb { border-radius: 10px; padding: 13px 14px; margin-top: 6px; font-size: 0.94rem; line-height: 1.65; }
+  .fb.ok { background: #e6f4f0; border-left: 4px solid #2e7d6e; }
+  .fb.no { background: #fdecea; border-left: 4px solid #c0392b; }
+  .fb .head { font-weight: bold; margin-bottom: 6px; }
+  .fb.ok .head { color: #2e7d6e; }
+  .fb.no .head { color: #c0392b; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2e7d6e; text-align: center; margin: 10px 0; }
+  #submit-status { text-align: center; font-size: 0.9rem; margin: 12px 0; min-height: 1.2em; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2e7d6e; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; }
+  .exp.wrong { border-left-color: #c0392b; }
+  .exp b { color: #2e7d6e; }
+  .exp.wrong b { color: #c0392b; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <h1>개념학습 · 중1 Lesson 5<br>Think like Sherlock Holmes! 🔎</h1>
+    <p class="sub">커뮤니케이션 — 허락 구하기 &amp; 금지하기<br>
+    개념 6개를 하나씩 읽고, 바로 확인문제 2문제로 점검해요.<br>
+    전체 12문항 · 약 15분</p>
+    <input type="text" id="name-input" placeholder="이름" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>시작하기</button>
+  </div>
+
+  <!-- 개념 화면 -->
+  <div class="card hidden" id="concept-card">
+    <div class="progress" id="c-progress"></div>
+    <div class="bar"><i id="c-bar"></i></div>
+    <span class="badge" id="c-badge"></span>
+    <h2 id="c-title"></h2>
+    <div class="concept" id="c-body"></div>
+    <button class="btn" id="c-next">확인문제 풀기 →</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress" id="q-progress"></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <span class="badge q" id="q-badge"></span>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <div id="feedback"></div>
+    <button class="btn hidden" id="q-next">다음 →</button>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div class="card hidden" id="result-card">
+    <h1>수고했어요! 🎉</h1>
+    <div class="score-big" id="score-line"></div>
+    <div id="submit-status"></div>
+    <button class="btn ghost" id="kakao-btn">지나티처에게 보낼 결과 복사 (백업용)</button>
+    <div style="margin-top:22px">
+      <p class="sub" style="margin-bottom:10px">📝 전체 해설 다시 보기</p>
+      <div id="explanations"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+var _engfitSent = false;
+async function engfitSubmitWithStatus(r) {
+  if (_engfitSent) return; _engfitSent = true;
+  var el = document.getElementById("submit-status");
+  el.textContent = "결과 전송 중...";
+  el.style.color = "#888";
+  var ok = await engfitSubmit(r);
+  if (ok) { el.textContent = "✓ 결과가 지나티처에게 자동 전송되었어요"; el.style.color = "#2e7d6e"; }
+  else { el.textContent = "전송이 안 됐어요 — 아래 버튼으로 복사해서 카톡으로 보내주세요!"; el.style.color = "#c0392b"; }
+}
+
+/* ══════ 개념 + 확인문제 데이터 ══════ */
+var STEPS = [
+  {
+    badge: "개념 1",
+    title: "May I ~? — 허락 구하고 답하기",
+    body:
+      '<p><span class="en">May I + 동사원형 ~?</span> <span class="ko">= 제가 ~해도 될까요?</span></p>' +
+      '<ul>' +
+      '<li>같은 뜻: <span class="en">Can I ~? / Could I ~? / Shall I ~?</span> (Could가 가장 공손해요)</li>' +
+      '<li>된다고 할 때 → <span class="en">Yes, you may. / Sure. / Of course. / No problem.</span></li>' +
+      '<li>안 된다고 할 때 → <span class="en">No, you may not. / I\'m afraid you can\'t.</span></li>' +
+      '</ul>' +
+      '<div class="warn">지율이가 자주 놓친 부분 → <b>답할 때 주어가 뒤집혀요.</b><br>' +
+      '물을 땐 May <b>I</b> ~? (내가 해도 돼요?)<br>답할 땐 Yes, <b>you</b> may. (너는 해도 돼)<br>' +
+      '<s>Yes, I may.</s> 라고 쓰면 "내가 나한테 허락해 준다"는 이상한 말이 돼요.</div>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — 물을 땐 I, 답할 땐 you. 주어를 뒤집어라!</div>',
+    questions: [
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'G: This is my favorite painting. <b>May I take a picture of it?</b><br>M: ______, but you must not use the flash.',
+        choices: ["Yes, you may", "Yes, I may", "Yes, you must", "No, you may not"],
+        answer: "Yes, you may",
+        exp: '뒤에 <b>but</b>(하지만 플래시는 안 돼)이 붙었으니 앞은 <b>허락</b>이에요. 그리고 답할 땐 주어가 <b>you</b>로 뒤집혀요. → <b>Yes, you may.</b>'
+      },
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'G: Excuse me. <b>May I touch this golden bear?</b><br>M: ______ You must not touch anything in this room.',
+        choices: ["No, you may not.", "No, I may not.", "No, you don't have to.", "Yes, you may."],
+        answer: "No, you may not.",
+        exp: '뒤에서 "이 방 안의 아무것도 만지면 안 된다(<b>must not</b>)"고 했으니 <b>금지</b>예요. 답할 땐 주어 <b>you</b>. 참고로 <b>don\'t have to</b>는 "안 해도 된다(자유)"라서 금지 자리에 못 와요.'
+      }
+    ]
+  },
+  {
+    badge: "개념 2",
+    title: "must not — 하면 절대 안 돼!",
+    body:
+      '<p><span class="en">must not + 동사원형</span> <span class="ko">= ~하면 절대 안 된다 (강한 금지)</span></p>' +
+      '<ul>' +
+      '<li><span class="en">You <b>must not</b> talk on the phone here.</span> 여기서 통화하시면 안 됩니다.</li>' +
+      '<li><span class="en">You <b>must not</b> run inside the museum.</span> 박물관 안에서 뛰면 안 돼.</li>' +
+      '</ul>' +
+      '<div class="warn"><b>실수 1 — not을 빠뜨리기</b><br>' +
+      'must = ~해야 한다 / must not = ~하면 안 된다 → <b>not 하나로 뜻이 정반대!</b><br><br>' +
+      '<b>실수 2 — 동사를 빠뜨리기</b><br>' +
+      '<s>You must not anything.</s> → <b>You must not touch anything.</b><br>' +
+      'must not 뒤에는 <b>금지할 행동(동사)</b>이 반드시 들어가야 해요.</div>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — must = 해야 한다 / must not = 하면 안 된다. not 하나가 정반대.</div>',
+    questions: [
+      {
+        q: '"실례합니다, 여기서는 통화하시면 안 됩니다." 알맞은 영어는?',
+        choices: ["Excuse me, but you must not talk on the phone here.",
+                  "Excuse me, but you must talk on the phone here.",
+                  "Excuse me, but you not must talk on the phone here.",
+                  "Excuse me, but you must don't talk on the phone here."],
+        answer: "Excuse me, but you must not talk on the phone here.",
+        exp: '금지는 <b>must not</b>. not을 빼면 "통화해야 한다"는 <b>정반대</b> 뜻이 돼요. 그리고 not은 반드시 must <b>뒤</b>에 붙습니다.'
+      },
+      {
+        q: '빈칸에 알맞은 것은?  You must not ______ anything in this room.',
+        choices: ["touch", "touching", "to touch", "touched"],
+        answer: "touch",
+        exp: 'must not 뒤에는 <b>동사원형</b>이 와요. 또 동사를 빼먹고 "must not anything"이라고 쓰면 <b>무엇을 하지 말라는지</b>가 사라져서 문장이 안 됩니다.'
+      }
+    ]
+  },
+  {
+    badge: "개념 3",
+    title: "must not ↔ don't have to — 금지냐 자유냐",
+    body:
+      '<p>생김새는 비슷한데 뜻이 완전히 달라요. 내신 단골 함정!</p>' +
+      '<ul>' +
+      '<li><span class="en">You <b>must not</b> go.</span> <span class="ko">= 가면 <b>절대 안 돼</b> (금지)</span></li>' +
+      '<li><span class="en">You <b>don\'t have to</b> go.</span> <span class="ko">= <b>안 가도 돼</b> (자유·선택)</span></li>' +
+      '</ul>' +
+      '<p>"안 해도 된다"는 표현은 셋 다 같은 뜻이에요.</p>' +
+      '<ul>' +
+      '<li><span class="en">don\'t have to = don\'t need to = need not</span></li>' +
+      '</ul>' +
+      '<div class="warn">교과서 장면으로 확인!<br>' +
+      'B: I\'ll turn off my phone. (전화 끌게요)<br>' +
+      'W: You <b>don\'t have to</b>. Texting is OK. (안 끄셔도 돼요. 문자는 괜찮아요)<br>' +
+      '→ 뒤에 "문자는 괜찮다"가 붙었으니 <b>금지가 아니라 자유</b>. must not을 쓰면 말이 안 맞아요.</div>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — 금지냐 자유냐로 갈라라. must not = 금지 / don\'t have to = 자유.</div>',
+    questions: [
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'B: I\'m terribly sorry. I\'ll turn off my phone.<br>W: You ______. Texting is OK.',
+        choices: ["don't have to", "must not", "may not", "should not"],
+        answer: "don't have to",
+        exp: '뒤에서 "문자는 괜찮다"고 했으니 <b>끄지 않아도 된다(자유)</b>는 뜻이에요. must not을 넣으면 "끄면 절대 안 된다"는 <b>금지</b>가 되어 앞뒤가 안 맞습니다.'
+      },
+      {
+        q: '뜻이 나머지 셋과 다른 하나는?',
+        choices: ["You must not come tomorrow.",
+                  "You don't have to come tomorrow.",
+                  "You don't need to come tomorrow.",
+                  "You need not come tomorrow."],
+        answer: "You must not come tomorrow.",
+        exp: '아래 셋은 모두 "내일 <b>안 와도 된다</b>(자유)". must not만 "내일 <b>오면 절대 안 된다</b>(금지)"예요.'
+      }
+    ]
+  },
+  {
+    badge: "개념 4",
+    title: "Don't ~ / Why not? — 부드러운 금지와 되묻기",
+    body:
+      '<p><span class="en">Don\'t + 동사원형</span> <span class="ko">= ~하지 마</span> (가까운 사이에 쓰는 짧은 금지)</p>' +
+      '<ul>' +
+      '<li><span class="en">Of course, but <b>don\'t run</b>.</span> 물론이지, 하지만 뛰지는 마.</li>' +
+      '<li>더 부드럽게: <span class="en">Please don\'t run.</span></li>' +
+      '<li>must not과 뜻은 같지만, <b>must not</b>이 규칙·안내판처럼 더 딱딱한 느낌이에요.</li>' +
+      '</ul>' +
+      '<p><span class="en">Why not?</span> <span class="ko">= 왜 안 돼요?</span></p>' +
+      '<ul>' +
+      '<li>앞에서 나온 <b>don\'t ~ / must not ~</b>에 대해 <b>이유를 되묻는</b> 말이에요.</li>' +
+      '<li>주의! 상대가 <b>제안</b>했을 때의 Why not?은 "그러자!"라는 <b>찬성</b> 뜻이에요. 앞 문장을 보고 판단해요.</li>' +
+      '</ul>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — 앞에 금지가 있으면 Why not? = "왜 안 돼요?", 앞에 제안이 있으면 "좋지!"</div>',
+    questions: [
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'B: May I go to the video room, Mom?<br>W: ______, but don\'t run.<br>B: Why not?<br>W: Look at that sign. You must not run inside the museum.',
+        choices: ["Of course", "No, you may not", "You must not", "I'm afraid you can't"],
+        answer: "Of course",
+        exp: '뒤에 <b>but</b>(하지만 뛰지는 마)이 붙었으니 앞은 <b>허락</b>이에요. Of course = Sure = No problem = "물론이지".'
+      },
+      {
+        q: '"물론이지, 하지만 뛰지는 마." 영작으로 알맞은 것은?',
+        choices: ["Of course, but don't run.",
+                  "Of course, but don't running.",
+                  "Of course, but not run.",
+                  "Of course, but you don't run."],
+        answer: "Of course, but don't run.",
+        exp: '하지 말라고 할 땐 <b>Don\'t + 동사원형</b>. don\'t 뒤에 running처럼 -ing를 붙이지 않아요.'
+      }
+    ]
+  },
+  {
+    badge: "개념 5",
+    title: "bring ↔ take — 방향이 반대!",
+    body:
+      '<p>둘 다 "가지고 ~하다"인데 <b>방향</b>이 반대예요.</p>' +
+      '<ul>' +
+      '<li><span class="en">bring</span> <span class="ko">= 말하는 사람 <b>쪽으로</b> 가지고 <b>오다</b> / 안으로 들여오다</span></li>' +
+      '<li><span class="en">take</span> <span class="ko">= 말하는 사람에게서 <b>멀어지게</b> 가지고 <b>가다</b></span></li>' +
+      '</ul>' +
+      '<div class="warn">교과서 장면 — 직원이 <b>박물관 안</b>에 서서 말해요.<br>' +
+      '<b>You must not bring any food inside.</b> (음식을 안으로 들여오시면 안 됩니다)<br>' +
+      '→ 말하는 사람이 있는 <b>안쪽으로</b> 오는 것이니 <b>bring</b>! take를 쓰면 "여기서 가지고 나간다"는 반대 방향이 돼요.</div>' +
+      '<p>단, 아래는 <b>덩어리</b>로 통째 외우기.</p>' +
+      '<ul>' +
+      '<li><span class="en">take a picture (of ~)</span> = (~의) 사진을 찍다</li>' +
+      '<li><span class="en">turn off / turn on</span> = 끄다 / 켜다</li>' +
+      '</ul>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — 나에게로 오면 bring, 나에게서 멀어지면 take.</div>',
+    questions: [
+      {
+        q: '박물관 직원이 <b>박물관 안</b>에서 하는 말이에요. 빈칸에 알맞은 것은?<br>"음식을 실내에 가지고 들어올 수 없습니다."',
+        dlg: 'W: No, you may not. You must not ______ any food inside.',
+        choices: ["bring", "take", "put", "give"],
+        answer: "bring",
+        exp: '말하는 사람이 <b>안쪽</b>에 있으니, 그 안으로 들여오는 건 <b>bring</b>이에요. take는 반대로 <b>여기서 가지고 나가는</b> 방향이라 어색해요.'
+      },
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'G: May I ______ a picture of it?<br>M: Yes, you may, but you must not use the flash.',
+        choices: ["take", "bring", "make", "do"],
+        answer: "take",
+        exp: '"사진을 찍다"는 <b>take a picture</b>. 통째로 외우는 덩어리 표현이에요. make a picture, do a picture는 쓰지 않아요.'
+      }
+    ]
+  },
+  {
+    badge: "개념 6",
+    title: "자주 나오는 덩어리 표현",
+    body:
+      '<p>서술형·빈칸에서 그대로 나오는 표현들이에요. 소리 내어 읽어 보세요.</p>' +
+      '<ul>' +
+      '<li><span class="en">turn off my phone</span> = 내 전화기를 끄다 (↔ turn <b>on</b> = 켜다)</li>' +
+      '<li><span class="en">Texting is OK.</span> = 문자하는 건 괜찮아요. <span class="ko">(text = 문자를 보내다 → text<b>ing</b> = 문자하기)</span></li>' +
+      '<li><span class="en">I\'m terribly sorry.</span> = 정말 죄송합니다. <span class="ko">(terribly = 몹시)</span></li>' +
+      '<li><span class="en">It\'s a little dark in here.</span> = 여기가 좀 어두워요.</li>' +
+      '</ul>' +
+      '<div class="warn"><b>어순 주의!</b> It\'s <b>a little</b> dark <b>in here</b>.<br>' +
+      '· <b>a little</b>(조금)은 꾸며 줄 형용사 <b>dark 바로 앞</b>에 놓아요.<br>' +
+      '· <b>in here</b>(이 안이)는 장소라서 <b>맨 뒤</b>로 보내요.<br>' +
+      '<s>It\'s dark a little in here.</s> <s>It\'s a little in here dark.</s></div>' +
+      '<div class="key">🔑 <b>구분법 한 줄</b> — a little은 형용사 앞, 장소(in here)는 문장 맨 뒤.</div>',
+    questions: [
+      {
+        q: '"여기가 좀 어두워요." 어순이 바른 것은?',
+        choices: ["It's a little dark in here.",
+                  "It's dark a little in here.",
+                  "It's in here a little dark.",
+                  "It's a little in here dark."],
+        answer: "It's a little dark in here.",
+        exp: '<b>a little</b>은 꾸며 줄 형용사 <b>dark 바로 앞</b>에, 장소를 나타내는 <b>in here</b>는 <b>맨 뒤</b>에 놓아요.'
+      },
+      {
+        q: '빈칸에 알맞은 것은?',
+        dlg: 'W: Excuse me, but you must not talk on the phone here.<br>B: I\'m terribly sorry. I\'ll ______ my phone.',
+        choices: ["turn off", "turn on", "take off", "put off"],
+        answer: "turn off",
+        exp: '통화하면 안 된다고 했으니 전화기를 <b>끄겠다</b>는 뜻이에요. 끄다 = <b>turn off</b>, 켜다 = turn on. take off는 "벗다/이륙하다", put off는 "미루다"입니다.'
+      }
+    ]
+  }
+];
+
+/* 전체 문항을 번호 순으로 펼쳐 둠 */
+var QUESTIONS = [];
+STEPS.forEach(function (s) {
+  s.questions.forEach(function (q) { QUESTIONS.push(q); });
+});
+var TOTAL = QUESTIONS.length;
+
+/* ══════ 진행 로직 ══════ */
+var studentName = "";
+var stepIdx = 0;        // 현재 개념 번호
+var subIdx = 0;         // 현재 개념 안에서 몇 번째 문제인지
+var qNo = 0;            // 전체 문항 번호 (0부터)
+var correctCount = 0;
+var wrongNumbers = [];
+var answersLog = [];
+var startTime = 0;
+
+var nameInput = document.getElementById("name-input");
+var startBtn = document.getElementById("start-btn");
+
+nameInput.addEventListener("input", function () {
+  startBtn.disabled = nameInput.value.trim().length === 0;
+});
+
+startBtn.addEventListener("click", function () {
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  startTime = Date.now();
+  document.getElementById("start-card").classList.add("hidden");
+  showConcept();
+});
+
+function show(id) {
+  ["start-card", "concept-card", "quiz-card", "result-card"].forEach(function (x) {
+    document.getElementById(x).classList.toggle("hidden", x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function showConcept() {
+  var s = STEPS[stepIdx];
+  document.getElementById("c-progress").textContent = "개념 " + (stepIdx + 1) + " / " + STEPS.length;
+  document.getElementById("c-bar").style.width = (stepIdx / STEPS.length * 100) + "%";
+  document.getElementById("c-badge").textContent = s.badge;
+  document.getElementById("c-title").textContent = s.title;
+  document.getElementById("c-body").innerHTML = s.body;
+  show("concept-card");
+}
+
+document.getElementById("c-next").addEventListener("click", function () {
+  subIdx = 0;
+  showQuestion();
+});
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+var CIRCLED = ["①", "②", "③", "④", "⑤"];
+var answered = false;
+
+function showQuestion() {
+  var q = QUESTIONS[qNo];
+  answered = false;
+  document.getElementById("q-progress").textContent = "확인문제 " + (qNo + 1) + " / " + TOTAL;
+  document.getElementById("q-bar").style.width = (qNo / TOTAL * 100) + "%";
+  document.getElementById("q-badge").textContent = STEPS[stepIdx].badge + " 확인";
+  document.getElementById("qtext").innerHTML =
+    "Q" + (qNo + 1) + ". " + q.q + (q.dlg ? '<div class="dlg">' + q.dlg + "</div>" : "");
+
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("q-next").classList.add("hidden");
+
+  shuffle(q.choices).forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+    b.addEventListener("click", function () { pick(c, b); });
+    box.appendChild(b);
+  });
+  show("quiz-card");
+}
+
+function pick(choice, btn) {
+  if (answered) return;
+  answered = true;
+  var q = QUESTIONS[qNo];
+  var ok = choice === q.answer;
+
+  Array.prototype.forEach.call(document.querySelectorAll("#choices .choice"), function (b) {
+    b.disabled = true;
+    var txt = b.textContent.replace(/^[①②③④⑤]/, "");
+    if (txt === q.answer) b.classList.add("right");
+  });
+  if (!ok) btn.classList.add("wrong");
+
+  if (ok) correctCount++;
+  else wrongNumbers.push(qNo + 1);
+  answersLog.push({ no: qNo + 1, ok: ok, chosen: choice, answer: q.answer });
+
+  var fb = document.getElementById("feedback");
+  fb.innerHTML =
+    '<div class="fb ' + (ok ? "ok" : "no") + '">' +
+    '<div class="head">' + (ok ? "정답이에요! 👍" : "아쉬워요 — 정답은 " + q.answer) + "</div>" +
+    q.exp + "</div>";
+
+  document.getElementById("q-next").textContent =
+    (qNo + 1 >= TOTAL) ? "결과 보기 →" : "다음 →";
+  document.getElementById("q-next").classList.remove("hidden");
+}
+
+document.getElementById("q-next").addEventListener("click", function () {
+  qNo++;
+  subIdx++;
+  if (qNo >= TOTAL) { showResult(); return; }
+  if (subIdx >= STEPS[stepIdx].questions.length) {
+    stepIdx++;
+    showConcept();
+  } else {
+    showQuestion();
+  }
+});
+
+function showResult() {
+  show("result-card");
+  document.getElementById("score-line").textContent = correctCount + " / " + TOTAL;
+
+  var expBox = document.getElementById("explanations");
+  expBox.innerHTML = "";
+  QUESTIONS.forEach(function (q, i) {
+    var log = answersLog[i];
+    var d = document.createElement("div");
+    d.className = "exp" + (log && log.ok ? "" : " wrong");
+    d.innerHTML = "<b>Q" + (i + 1) + ". " +
+      (log && log.ok ? "정답!" : "오답 (내 답: " + (log ? log.chosen : "-") + " → 정답: " + q.answer + ")") +
+      "</b><br>" + q.exp;
+    expBox.appendChild(d);
+  });
+
+  engfitSubmitWithStatus({
+    quizId: "concept-jiyul-0826",
+    quizTitle: "박지율 개념학습 — 중1 L5 커뮤니케이션 (8/26)",
+    student: studentName,
+    score: correctCount,
+    total: TOTAL,
+    wrong: wrongNumbers,
+    durationSec: Math.round((Date.now() - startTime) / 1000),
+    detail: answersLog
+  });
+}
+
+document.getElementById("kakao-btn").addEventListener("click", function () {
+  var msg = "[영핏 개념학습 결과] 중1 L5 커뮤니케이션\n학생: " + studentName +
+            "\n점수: " + correctCount + "/" + TOTAL +
+            "\n틀린 문항: " + (wrongNumbers.length ? wrongNumbers.join(", ") : "없음");
+  navigator.clipboard.writeText(msg).then(function () {
+    document.getElementById("kakao-btn").textContent = "복사 완료! 카톡에 붙여넣기 하세요 ✓";
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", msg);
+  });
+});
+</script>
+</body>
+</html>
