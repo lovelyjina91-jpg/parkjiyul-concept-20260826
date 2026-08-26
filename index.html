@@ -113,7 +113,7 @@
 <script>
 "use strict";
 
-/* ══════ 결과 자동 전송 (영핏 공통) ══════ */
+/* ══════ 결과 시트 백업 기록 (영핏 공통) ══════ */
 var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
 
 async function engfitSubmit(r) {
@@ -130,7 +130,7 @@ async function engfitSubmit(r) {
   }
 }
 
-/* 시트 기록은 조용히 백업으로만 남기고, 화면에는 '자동 전송/자동 제출' 안내를 띄우지 않는다.
+/* 시트 기록은 조용히 백업으로만 남기고, 화면에는 어떤 전송 안내도 띄우지 않는다.
    학생에게 안내하는 제출 방법은 [결과 복사하기] → 카톡 붙여넣기 하나뿐이다. */
 var _engfitSent = false;
 function engfitSubmitQuiet(r) {
